@@ -1,0 +1,10 @@
+[Unit]
+Description=Morning brief at 08:00 local time
+
+[Timer]
+# Change the time here, then run: systemctl --user daemon-reload
+OnCalendar=*-*-* 08:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

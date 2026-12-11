@@ -1,0 +1,12 @@
+{
+  "appId": "com.example.assistant",
+  "appName": "Assistant",
+  "webDir": "www",
+  "server": {
+    "url": "https://assistant.example.com",
+    "allowNavigation": ["assistant.example.com"]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
