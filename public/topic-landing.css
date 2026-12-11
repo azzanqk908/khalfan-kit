@@ -1,0 +1,319 @@
+.fn-landing {
+  --scrim: 6,18,15;
+  position: relative;
+  margin: 0 0 16px;
+  border-radius: var(--radius-card,24px);
+  overflow: hidden;
+  background: #06120f;
+  color: #eef6f3;
+  container-type: inline-size;
+  isolation: isolate;
+  box-shadow: 0 10px 30px rgba(8,42,36,.16)
+}
+[data-kt=dark] .fn-landing {
+  box-shadow: 0 0 0 1px var(--line)
+}
+.fn-landing-stage {
+  position: relative;
+  aspect-ratio: 4/5;
+  min-height: 420px;
+  max-height: 600px;
+  width: 100%
+}
+.fn-landing-cut,
+.fn-landing-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: var(--pos,50% 50%)
+}
+.fn-landing-cut img,
+.fn-landing-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos,50% 50%)
+}
+.fn-landing-photo {
+  z-index: 0;
+  filter: brightness(var(--dim,.82)) saturate(1.04);
+  transform: scale(calc(var(--zoom,1) * 1.04));
+  opacity: 0;
+  transition: transform .42s cubic-bezier(.22,1,.36,1),opacity .3s ease
+}
+.fn-landing.loaded .fn-landing-photo {
+  transform: scale(var(--zoom,1));
+  opacity: 1
+}
+.fn-landing-figure {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: var(--fbot,55%);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-left: 4cqw;
+  padding-right: var(--fright,6cqw);
+  line-height: .86;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .3s ease .04s,transform .42s cubic-bezier(.22,1,.36,1) .04s
+}
+.fn-landing.loaded .fn-landing-figure,
+.fn-landing.no-photo .fn-landing-figure {
+  opacity: 1;
+  transform: none
+}
+.fn-landing.no-photo .fn-landing-figure {
+  justify-content: center;
+  padding-right: 4cqw
+}
+.fn-landing-value {
+  font-weight: 800;
+  font-size: min(calc(158cqw / var(--chars)),calc((96cqw - var(--fright,6cqw)) * 1.66 / var(--chars)),200px);
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums lining-nums;
+  padding-inline: .08em;
+  margin-inline: -.08em;
+  color: #fff;
+  background: linear-gradient(180deg,#fff 0,#fff 40%,#d3ddd9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 28px rgba(8,42,36,.42)) drop-shadow(0 1px 1px rgba(0,0,0,.25))
+}
+.fn-landing-unit {
+  margin: .32em 0 0 .1em;
+  font-weight: 500;
+  font-size: min(calc(158cqw / var(--chars) * .26),calc((96cqw - var(--fright,6cqw)) * 1.66 / var(--chars) * .26),52px);
+  letter-spacing: 0;
+  color: rgba(255,255,255,.92);
+  filter: drop-shadow(0 2px 10px rgba(8,42,36,.5))
+}
+.fn-landing-figure.word .fn-landing-value {
+  font-size: min(calc(130cqw / var(--chars)),120px);
+  letter-spacing: -.04em
+}
+.fn-landing-cut {
+  z-index: 2;
+  filter: brightness(var(--cutdim,1));
+  transform: translateY(8px) scale(var(--zoom,1));
+  opacity: 0;
+  transition: transform .42s cubic-bezier(.22,1,.36,1) .08s,opacity .3s ease .08s
+}
+.fn-landing.loaded .fn-landing-cut {
+  transform: scale(var(--zoom,1));
+  opacity: 1
+}
+.fn-landing.instant * {
+  transition: none!important
+}
+.fn-landing-stage {
+  --tx: 0;
+  --ty: 0
+}
+.fn-landing.tilting .fn-landing-photo img {
+  transform: translate(calc(var(--tx) * -4px),calc(var(--ty) * -4px)) scale(1.03);
+  transition: transform .12s linear
+}
+.fn-landing.tilting .fn-landing-cut img {
+  transform: translate(calc(var(--tx) * 6px),calc(var(--ty) * 6px));
+  transition: transform .12s linear
+}
+.fn-landing-stage:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background: var(--clock,transparent)
+}
+.fn-landing[data-clock=dawn] .fn-landing-stage {
+  --clock: rgba(255,170,120,.22)
+}
+.fn-landing[data-clock=dusk] .fn-landing-stage {
+  --clock: rgba(255,140,80,.28)
+}
+.fn-landing[data-clock=night] .fn-landing-stage {
+  --clock: rgba(20,40,90,.38)
+}
+.fn-landing[data-clock=night] .fn-landing-photo {
+  filter: brightness(calc(var(--dim,.82) * .78)) saturate(1.04)
+}
+.fn-landing-copy {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 64px 20px 16px;
+  background: linear-gradient(180deg,rgba(var(--scrim),0) 0,rgba(var(--scrim),.5) 38%,rgba(var(--scrim),.78) 100%)
+}
+.fn-landing-kicker {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(238,246,243,.72)
+}
+.fn-landing-label {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -.02em;
+  color: #fff
+}
+.fn-landing-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(238,246,243,.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+.fn-landing-stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255,255,255,.18)
+}
+.fn-landing-stat {
+  min-width: 0;
+  padding: 0 10px
+}
+.fn-landing-stat:first-child {
+  padding-left: 0
+}
+.fn-landing-stat + .fn-landing-stat {
+  border-left: 1px solid rgba(255,255,255,.18)
+}
+.fn-landing-stat b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -.02em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums
+}
+.fn-landing-stat span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.25;
+  color: rgba(238,246,243,.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+.fn-landing-stat.flag b {
+  font-weight: 800
+}
+.fn-landing-flag {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff;
+  color: #06120f;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1
+}
+.fn-landing.no-photo {
+  background: radial-gradient(120% 90% at 20% 0,#1e6b5a,#06120f 70%)
+}
+@media(max-width:380px) {
+  .fn-landing-label {
+    font-size: 20px
+  }
+  .fn-landing-stat b {
+    font-size: 15px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .fn-landing * {
+    transition: none!important
+  }
+  .fn-landing-cut,
+  .fn-landing-photo {
+    transform: scale(var(--zoom,1))!important
+  }
+  .fn-landing-figure {
+    transform: none!important
+  }
+}
+@media(min-width:600px) {
+  .fn-landing-stage {
+    aspect-ratio: 2.35/1;
+    min-height: 320px;
+    max-height: 460px
+  }
+  .fn-landing-figure {
+    bottom: var(--wbot,40%);
+    padding-left: 6cqw;
+    padding-right: var(--wright,30cqw)
+  }
+  .fn-landing-cut,
+  .fn-landing-photo {
+    transform-origin: var(--wpos,50% 50%)
+  }
+  .fn-landing-cut img,
+  .fn-landing-photo img {
+    object-position: var(--wpos,50% 50%)
+  }
+  .fn-landing-photo {
+    transform: scale(calc(var(--wzoom,1) * 1.04))
+  }
+  .fn-landing-cut {
+    transform: translateY(8px) scale(var(--wzoom,1))
+  }
+  .fn-landing.loaded .fn-landing-cut,
+  .fn-landing.loaded .fn-landing-photo {
+    transform: scale(var(--wzoom,1))
+  }
+  .fn-landing-value {
+    font-size: min(calc(150cqw / var(--chars)),calc((94cqw - var(--wright,30cqw)) * 1.66 / var(--chars)),190px)
+  }
+  .fn-landing-unit {
+    font-size: min(calc(150cqw / var(--chars) * .26),calc((94cqw - var(--wright,30cqw)) * 1.66 / var(--chars) * .26),52px)
+  }
+  .fn-landing-copy {
+    right: auto;
+    width: min(47%,460px);
+    padding: 56px 32px 22px;
+    background: radial-gradient(120% 130% at 0 100%,rgba(var(--scrim),.84) 0,rgba(var(--scrim),.6) 45%,rgba(var(--scrim),0) 78%);
+    -webkit-mask-image: linear-gradient(180deg,transparent 0,#000 46px);
+    mask-image: linear-gradient(180deg,transparent 0,#000 46px)
+  }
+  .fn-landing-label {
+    font-size: 26px
+  }
+}
+@media(min-width:600px) and (prefers-reduced-motion:reduce) {
+  .fn-landing-cut,
+  .fn-landing-photo {
+    transform: scale(var(--wzoom,1))!important
+  }
+}

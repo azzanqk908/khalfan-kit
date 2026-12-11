@@ -26,7 +26,7 @@ connectors/<name>/
 6. **One line in the persona.** Add the commands under "Connectors" in
    `workspace/CLAUDE.md`:
    `- Email: python3 ../connectors/mail/mail.py search|read (read); send needs the owner's OK.`
-7. **Optional topic page.** If the data is worth a glance, add `lib/topics/<name>.js`.
+7. **Optional topic page.** If the data is worth a glance, add a topic: sources in `lib/sources.js` and a layout entry in `lib/topics.js` (docs/TOPICS.md).
    If the source is slow, a timer writes `data/<name>.json` and the topic reads it.
 8. **Optional push.** For new important items, a timer script calls
    `POST /api/notify` (see docs/ARCHITECTURE.md). Push only what needs the owner.

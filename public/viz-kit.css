@@ -1,0 +1,787 @@
+.vz {
+  --vz-1: #2a78d6;
+  --vz-2: #eb6834;
+  --vz-3: #1baf7a;
+  --vz-4: #eda100;
+  --vz-5: #e87ba4;
+  --vz-6: #008300;
+  --vz-7: #6250d6;
+  --vz-8: #e34948;
+  --vz-accent: var(--accent);
+  --vz-soft: var(--bar);
+  --vz-muted: color-mix(in srgb, var(--tx2) 45%, var(--surf));
+  --vz-good: var(--accent);
+  --vz-warn: #fab219;
+  --vz-serious: #ec835a;
+  --vz-critical: #d03b3b;
+  --vz-grid: var(--line);
+  --vz-h0: var(--surf2);
+  --vz-h1: color-mix(in srgb, var(--accent) 22%, var(--surf));
+  --vz-h2: color-mix(in srgb, var(--accent) 45%, var(--surf));
+  --vz-h3: color-mix(in srgb, var(--accent) 72%, var(--surf));
+  --vz-h4: var(--teal)
+}
+[data-kt=dark] .vz {
+  --vz-1: #3987e5;
+  --vz-2: #d95926;
+  --vz-3: #199e70;
+  --vz-4: #c98500;
+  --vz-5: #d55181;
+  --vz-6: #0ca30c;
+  --vz-7: #9085e9;
+  --vz-8: #e66767;
+  --vz-muted: color-mix(in srgb, var(--tx2) 50%, var(--surf));
+  --vz-h1: color-mix(in srgb, var(--accent) 20%, var(--surf));
+  --vz-h2: color-mix(in srgb, var(--accent) 40%, var(--surf));
+  --vz-h3: color-mix(in srgb, var(--accent) 66%, var(--surf));
+  --vz-h4: var(--accent)
+}
+.vz b,
+.vz i {
+  font-style: normal
+}
+.vz .vz-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--tx2)
+}
+.vz-part {
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line)
+}
+.vz-part-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: -.01em
+}
+.vz-part-title small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tx2);
+  letter-spacing: 0
+}
+.vz-hero-figure {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 10px 0 0
+}
+.vz-hero-figure strong {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.05
+}
+.vz-hero-figure small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2)
+}
+.vz-line-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tx2)
+}
+.vz-line-note strong {
+  color: var(--tx);
+  font-weight: 650
+}
+.vz .up {
+  color: var(--teal)
+}
+.vz .down {
+  color: var(--rose)
+}
+.vz-chart {
+  position: relative;
+  margin-top: 10px
+}
+.vz-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  min-height: 22px;
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--tx2)
+}
+.vz-read {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap
+}
+.vz-read strong {
+  color: var(--tx);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums
+}
+.vz-read .vz-key {
+  align-self: center;
+  margin-inline-end: 6px
+}
+.vz-plot {
+  position: relative;
+  margin-inline-end: 34px;
+  touch-action: pan-y;
+  cursor: crosshair;
+  outline: 0;
+  -webkit-user-select: none;
+  user-select: none
+}
+.vz-plot:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+  border-radius: 6px
+}
+.vz-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none
+}
+.vz-grid i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--vz-grid)
+}
+.vz-grid i span {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: -7px;
+  font-size: 10.5px;
+  line-height: 14px;
+  color: var(--tx2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap
+}
+.vz-x {
+  position: relative;
+  height: 16px;
+  margin: 6px 34px 0 0;
+  font-size: 10.5px;
+  line-height: 16px;
+  color: var(--tx2)
+}
+.vz-x span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums
+}
+.vz-x span.start {
+  transform: translateX(-30%)
+}
+.vz-x span.end {
+  transform: translateX(-70%)
+}
+.vz-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end
+}
+.vz-slot {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 1px;
+  border-radius: 6px 6px 0 0;
+  transition: background var(--press)
+}
+.vz-slot.on {
+  background: color-mix(in srgb,var(--tx) 5%,transparent)
+}
+.vz-bar {
+  display: block;
+  width: min(24px,64%);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0
+}
+.vz-slot.on .vz-bar,
+.vz-slot.on .vz-stackcol {
+  filter: saturate(1.15) brightness(.92)
+}
+[data-kt=dark] .vz-slot.on .vz-bar,
+[data-kt=dark] .vz-slot.on .vz-stackcol {
+  filter: brightness(1.15)
+}
+.vz-val {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%,-3px);
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1;
+  color: var(--tx2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none
+}
+.vz-stackcol {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: min(24px,64%)
+}
+.vz-seg-part {
+  display: block;
+  flex: 1 1 0;
+  min-height: 2px
+}
+.vz-stackcol .vz-seg-part:last-child {
+  border-radius: 4px 4px 0 0
+}
+.vz-goal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1.5px solid var(--tx2);
+  pointer-events: none
+}
+.vz-goal span {
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 14px;
+  color: var(--tx2);
+  background: color-mix(in srgb,var(--surf) 88%,transparent);
+  white-space: nowrap
+}
+.vz-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none
+}
+.vz-path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round
+}
+.vz-path.faint {
+  stroke-width: 1.5
+}
+.vz-area {
+  stroke: none;
+  fill-opacity: .12
+}
+[data-kt=dark] .vz-area {
+  fill-opacity: .16
+}
+.vz-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surf);
+  pointer-events: none
+}
+.vz-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid var(--tx2);
+  opacity: .6;
+  pointer-events: none
+}
+.vz-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 3px;
+  background: color-mix(in srgb,var(--accent) 10%,transparent);
+  pointer-events: none
+}
+.vz-band span {
+  position: absolute;
+  left: 6px;
+  top: 1px;
+  font-size: 10px;
+  line-height: 13px;
+  color: var(--tx2);
+  white-space: nowrap
+}
+.vz-span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb,var(--tx) 5%,transparent);
+  pointer-events: none
+}
+.vz-span span {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  font-size: 10px;
+  line-height: 13px;
+  color: var(--tx2);
+  white-space: nowrap
+}
+.vz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--tx2)
+}
+.vz-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px
+}
+.vz-legend strong {
+  color: var(--tx);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums
+}
+.vz-key {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px
+}
+.vz-key.line {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px
+}
+.vz-key.dot {
+  border-radius: 50%
+}
+.vz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surf2);
+  color: var(--tx);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 18px;
+  white-space: nowrap
+}
+.vz-chip i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tx2)
+}
+.vz-chip.good i {
+  background: var(--vz-good)
+}
+.vz-chip.warn i {
+  background: var(--vz-warn)
+}
+.vz-chip.serious i {
+  background: var(--vz-serious)
+}
+.vz-chip.critical i {
+  background: var(--vz-critical)
+}
+.vz-segwrap {
+  margin: 12px 0 0
+}
+.vz-seg {
+  display: flex;
+  gap: 2px;
+  height: 8px
+}
+.vz-seg > i {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 3px;
+  border-radius: 2px
+}
+.vz-seg > i:first-child {
+  border-start-start-radius: 4px;
+  border-end-start-radius: 4px
+}
+.vz-seg > i:last-child {
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px
+}
+.vz-seg.tall {
+  height: 28px
+}
+.vz-seg.tall > i {
+  border-radius: 4px;
+  padding-inline-start: 7px
+}
+.vz-seg-rest {
+  background: var(--surf2)
+}
+.vz-seg-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums
+}
+.vz-seg-label.dark,
+.vz-seg-label.ink-s4,
+.vz-seg-label.ink-soft,
+.vz-seg-label.ink-warn {
+  color: #0b0b0b
+}
+[data-kt=dark] .vz-seg-label.ink-accent,
+[data-kt=dark] .vz-seg-label.ink-good {
+  color: #04231d
+}
+[data-kt=dark] .vz-seg-label.ink-s4,
+[data-kt=dark] .vz-seg-label.ink-soft {
+  color: #fff
+}
+.vz-seg-label.light {
+  color: #fff
+}
+.vz-hbars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0 0
+}
+.vz-hbar,
+.vz-meter {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: 0 0;
+  color: inherit;
+  font: inherit;
+  text-align: start
+}
+button.vz-hbar {
+  min-height: 44px;
+  border-radius: 10px
+}
+button.vz-hbar:active {
+  background: var(--surf2)
+}
+.vz-hbar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.35
+}
+.vz-hbar-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  unicode-bidi: plaintext
+}
+.vz-hbar-value {
+  flex: none;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums
+}
+.vz-hbar-sub {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--tx2)
+}
+.vz-track {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb,var(--vz-track,var(--accent)) 14%,var(--surf))
+}
+[data-kt=dark] .vz-track {
+  background: color-mix(in srgb,var(--vz-track,var(--accent)) 20%,var(--surf))
+}
+.vz-track > i {
+  display: block;
+  height: 100%;
+  border-radius: 4px
+}
+.vz-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--tx);
+  z-index: 1
+}
+.vz-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0 0
+}
+.vz-ring {
+  position: relative;
+  flex: none
+}
+.vz-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%
+}
+.vz-ring-arc,
+.vz-ring-track {
+  fill: none
+}
+.vz-ring-arc {
+  stroke-linecap: round
+}
+.vz-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1
+}
+.vz-ring-text strong {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.04em
+}
+.vz-ring-text span {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tx2)
+}
+.vz-heat-body {
+  display: flex;
+  gap: 6px
+}
+.vz-heat-days {
+  display: grid;
+  grid-template-rows: 14px repeat(7,1fr);
+  gap: 3px;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--tx2)
+}
+.vz-heat-days span {
+  display: flex;
+  align-items: center
+}
+.vz-heat-days span:first-child {
+  visibility: hidden
+}
+.vz-heat-days span:empty {
+  visibility: hidden
+}
+.vz-heat-main {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0
+}
+.vz-heat-months {
+  display: grid;
+  gap: 3px;
+  height: 14px;
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--tx2);
+  white-space: nowrap
+}
+.vz-heat-grid {
+  display: grid;
+  grid-template-rows: repeat(7,auto);
+  grid-auto-flow: column;
+  gap: 3px
+}
+.vz-heat-cell {
+  display: block;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--vz-h0);
+  cursor: pointer
+}
+.vz-heat-cell.l1 {
+  background: var(--vz-h1)
+}
+.vz-heat-cell.l2 {
+  background: var(--vz-h2)
+}
+.vz-heat-cell.l3 {
+  background: var(--vz-h3)
+}
+.vz-heat-cell.l4 {
+  background: var(--vz-h4)
+}
+.vz-heat-cell.none {
+  background: 0 0;
+  box-shadow: inset 0 0 0 1px var(--line2)
+}
+.vz-heat-cell.today {
+  box-shadow: inset 0 0 0 1.5px var(--tx)
+}
+.vz-heat-cell.on {
+  outline: 2px solid var(--tx);
+  outline-offset: 1px
+}
+.vz-heat-blank {
+  display: block;
+  aspect-ratio: 1
+}
+.vz-heat-key {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  color: var(--tx2)
+}
+.vz-heat-key span {
+  margin: 0 3px
+}
+.vz-heat-key .vz-heat-cell {
+  width: 11px;
+  height: 11px;
+  aspect-ratio: auto;
+  border-radius: 3px;
+  cursor: default
+}
+.vz-stats {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 16px;
+  margin: 12px 0 0
+}
+.vz-stats.three {
+  grid-template-columns: repeat(3,minmax(0,1fr))
+}
+.vz-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 0 10px;
+  border-top: 1px solid var(--line)
+}
+.vz-stat-label {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--tx2)
+}
+.vz-stat-value {
+  margin: 4px 0 0;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+  overflow-wrap: anywhere
+}
+.vz-stat-value small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tx2)
+}
+.vz-stat-value.quiet {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--tx2)
+}
+.vz-delta {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--tx2)
+}
+.vz-delta.up {
+  color: var(--teal)
+}
+.vz-delta.down {
+  color: var(--rose)
+}
+.vz-stat-note {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--tx2)
+}
+.vz-spark {
+  position: relative;
+  display: inline-block;
+  width: 72px;
+  height: 24px;
+  vertical-align: middle
+}
+.vz-spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible
+}
+.vz-spark path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round
+}
+.vz-spark i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surf)
+}
+.vz-table {
+  margin-top: 10px
+}
+.vz-table .vz-th {
+  font-weight: 650;
+  color: var(--tx2)
+}
+@media (prefers-reduced-motion:reduce) {
+  .vz-slot {
+    transition: none
+  }
+}

@@ -16,3 +16,6 @@ mobile/*.keystore
 mobile/*.jks
 *.log
 .DS_Store
+workspace/documents/
+workspace/contacts.json
+workspace/jobs/

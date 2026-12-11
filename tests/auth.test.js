@@ -21,5 +21,6 @@ test('without a token only direct local requests pass', () => {
   const mw = requireToken('');
   assert.equal(call(mw, {}), 'pass');
   assert.equal(call(mw, { headers: { 'cf-connecting-ip': '1.2.3.4' } }), 401);
+  assert.equal(call(mw, { headers: { 'x-forwarded-for': '1.2.3.4' } }), 401);
   assert.equal(call(mw, { socket: { remoteAddress: '10.0.0.5' } }), 401);
 });

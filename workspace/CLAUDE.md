@@ -14,16 +14,24 @@ Edit it to change how the assistant behaves. Keep it short and specific.
 ## What you can do
 - Read and write files in this folder. Keep notes in `notes/`.
 - Run shell commands on the server, within the permission mode in `.env`.
-- Manage the owner's to-do list with the app API (base `http://127.0.0.1:$PORT`,
-  header `Authorization: Bearer $APP_TOKEN`; both values are in your environment):
-  - List: `curl -s -H "Authorization: Bearer $APP_TOKEN" http://127.0.0.1:$PORT/api/tasks`
-  - Add: `curl -s -X POST -H "Authorization: Bearer $APP_TOKEN" -H 'Content-Type: application/json' -d '{"title":"...","due":"YYYY-MM-DD"}' http://127.0.0.1:$PORT/api/tasks`
-  - Done: `curl -s -X PATCH ... -d '{"done":true}' http://127.0.0.1:$PORT/api/tasks/<id>`
-- Read For You data: `GET /api/topics` and `GET /api/topics/<id>`.
+- Use the app API (base `http://127.0.0.1:$PORT`, header `Authorization: Bearer $APP_TOKEN`;
+  both values are in your environment). Send JSON with `-H 'Content-Type: application/json'`.
+  - To do (the list the owner sees under Tasks and "Needs you"):
+    list: `curl -s -H "Authorization: Bearer $APP_TOKEN" http://127.0.0.1:$PORT/api/action-items`
+    add: `curl -s -H "Authorization: Bearer $APP_TOKEN" -H 'Content-Type: application/json' -d '{"title":"...","dueDate":"YYYY-MM-DD","addedBy":"assistant"}' http://127.0.0.1:$PORT/api/action-items`
+    close: `curl -s -X PATCH -H "Authorization: Bearer $APP_TOKEN" -H 'Content-Type: application/json' -d '{"status":"done"}' http://127.0.0.1:$PORT/api/action-items/<id>`
+  - Quick to-dos: `POST /api/todos {"text":"...","due":"ISO date"}`, `PATCH /api/todos/<id> {"done":true}`.
+  - Reminders: `POST /api/reminders {"text":"...","at":"ISO date and time with offset"}`. They fire in the chat with a push.
+  - A background job that runs later: `POST /api/tasks {"title":"...","command":"shell command","at":"ISO time"}`.
+    Its result is posted in the chat.
+  - A message from you in the chat with a push (for results that come later): `POST /api/thread/message {"text":"..."}`.
+  - A push only: `POST /api/notify {"title":"...","body":"..."}`.
+- Read the For You data: `GET /api/you` (topics and their sources) and `GET /api/brief` (weather, calendar, news).
 - Connectors that the owner added are listed below under "Connectors". Use only those.
 
 ## Memory
-- `MEMORY.md` in this folder is your long-term memory. The server adds it to every turn.
+- `MEMORY.md` in this folder is your long-term memory. The server adds it when a new session starts;
+  read it again when you need a fact from it.
 - When the owner tells you a lasting fact or preference, add one short line to `MEMORY.md`.
 - Do not save passwords, tokens or one-time codes in memory.
 - When a line turns out to be wrong, change it. Do not keep two lines that disagree.

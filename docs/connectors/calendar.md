@@ -1,6 +1,7 @@
 # Calendar
 
-The built-in Calendar topic (`lib/topics/calendar.js`) reads private iCal addresses.
+The built-in Calendar topic (`lib/calendar.js` and `lib/calendar-sources.js`) reads private iCal addresses.
+The owner can also paste one address in the app under Settings.
 This is read-only and needs no OAuth.
 
 ## Ask the owner

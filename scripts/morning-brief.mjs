@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Morning brief: reads the For You topics and the open tasks, asks Claude for a
-// short brief, puts it in the chat and sends one push. Run it from a timer
-// (systemd/assistant-brief.timer) at the time in Settings.
+// A richer morning brief written by Claude. The server already posts a short brief at the time
+// in Settings; to use this one instead, set DAILY_BRIEF=off in .env and run this script from a
+// timer (systemd/assistant-brief.timer). It refreshes the brief data, reads the For You sources,
+// asks Claude for a short summary and posts it in the chat with a push.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,23 +14,37 @@ const env = Object.fromEntries(fs.existsSync(path.join(root, '.env'))
   : []);
 const base = `http://127.0.0.1:${env.PORT || 3000}`;
 const headers = { 'Content-Type': 'application/json', ...(env.APP_TOKEN ? { Authorization: `Bearer ${env.APP_TOKEN}` } : {}) };
-const get = async p => (await fetch(base + p, { headers })).json();
+const call = async (p, body) => {
+  const r = await fetch(base + p, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
+  if (!r.ok) throw new Error(`${p} answered ${r.status}`);
+  return r.json();
+};
 
-const topics = await get('/api/topics');
-const details = await Promise.all(topics.filter(t => !t.error).map(t => get(`/api/topics/${t.id}`)));
-const tasks = (await get('/api/tasks')).filter(t => !t.done);
-
-const facts = JSON.stringify({ date: new Date().toDateString(), topics: details.map(d => ({ title: d.title, summary: d.summary, cards: d.cards })), openTasks: tasks.map(t => ({ title: t.title, due: t.due })) });
-const prompt = `Write a morning brief for ${env.OWNER_NAME || 'the owner'} from these facts only. `
-  + 'Start with the most important thing. Use at most 6 short bullet points. Do not invent anything; '
-  + 'if a source is missing, say so in one line.\n\n' + facts;
+await call('/api/brief/refresh', {});
+let brief = null;
+for (let i = 0; i < 30; i++) {
+  brief = await call('/api/brief').catch(() => null);
+  if (brief && !brief.refreshing) break;
+  await new Promise(r => setTimeout(r, 1000));
+}
+const you = await call('/api/you?fresh=1');
+const pick = id => { const s = you.sources[id]; return s && s.state !== 'failed' ? s.data : 'not available'; };
+const facts = {
+  date: brief?.dateLabel, place: brief?.place,
+  weather: brief?.weather ? { now: brief.weather.temp, desc: brief.weather.desc, high: brief.weather.hi, low: brief.weather.lo, rain: brief.weather.rain } : 'not available',
+  calendarToday: (brief?.upNext || []).filter(e => e.date === brief.localDate),
+  openTasks: (pick('tasks.actions') || []).filter?.(t => t.displayStatus === 'open').map(t => ({ title: t.title, due: t.dueDate })) ?? 'not available',
+  reminders: pick('tasks.reminders'),
+  headlines: (pick('news.headlines') || []).slice?.(0, 5).map(n => n.title) ?? 'not available',
+};
+const owner = env.OWNER_NAME || 'the owner';
+const prompt = `Write a morning brief for ${owner} from these facts only. Start with the most important thing. `
+  + 'Use at most 6 short bullet points. Do not invent anything; if a source is not available, say so in one line.\n\n' + JSON.stringify(facts);
 
 let text = '';
-for await (const msg of query({ prompt, options: { model: env.ASSISTANT_MODEL || 'claude-sonnet-5-5', maxTurns: 1, allowedTools: [] } })) {
+for await (const msg of query({ prompt, options: { model: env.ASSISTANT_MODEL || 'claude-sonnet-5-5', maxTurns: 1, allowedTools: [], settingSources: [] } })) {
   if (msg.type === 'result' && msg.subtype === 'success') text = msg.result;
 }
 if (!text) { console.error('No brief text came back.'); process.exit(1); }
-
-await fetch(base + '/api/notify', { method: 'POST', headers,
-  body: JSON.stringify({ title: 'Morning brief', body: text.split('\n').find(l => l.trim()) || text, toChat: true, url: '/' }) });
+await call('/api/thread/message', { text: `**Good morning.**\n\n${text}` });
 console.log('Brief sent.');

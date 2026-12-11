@@ -5,13 +5,23 @@ assistant. Read this file first, then `docs/ARCHITECTURE.md`. Work step by step,
 and check each step before you start the next one.
 
 ## What this repo is
-- `server.js`: one Express server. It serves the web app in `public/`, the API
-  under `/api`, and runs each chat turn on the Claude Agent SDK (`runAgent`).
+- `server.js`: loads `.env` and starts the app built in `lib/app.js` (one Express server).
+- `lib/`: the server parts.
+  - `chat.js`: the chat thread and each turn on the Claude Agent SDK (`runAgent`), with the
+    live step events the app shows (`lib/thought-bubbles.js`), uploads, reply chips.
+  - `topics.js` and `sources.js`: the For You pages (`GET /api/you`). `docs/TOPICS.md` explains them.
+  - `action-items.js`: the To do and "Needs you" list (one store; the app and the agent share it).
+  - `reminders.js`: reminders, quick to-dos and scheduled background jobs.
+  - `brief.js`, `calendar.js`: the daily brief (weather, calendar, news).
+  - `push.js`: Web Push (and optional FCM) notifications, `POST /api/notify`.
+  - `server-stats.js`: the Servers page. `live-voice.js`, `live-dictation.js`: voice (OpenAI key).
+  - `comms-stub.js`: the empty Chat inbox until a messaging connector exists
+    (`docs/connectors/messaging-api.md`).
+- `public/`: the app UI (no build step). `docs/UI.md` describes it.
 - `workspace/`: the chat agent's home folder. `workspace/CLAUDE.md` is the chat
-  persona and rules. `workspace/MEMORY.md` is its long-term memory (git-ignored).
-- `lib/topics/`: one file per For You page. `docs/TOPICS.md` explains the format.
-- `lib/tasks.js`: the to-do list store (one store; the app and the agent share it).
-- `scripts/`: `setup.mjs` (first `.env`), `morning-brief.mjs` (daily push).
+  persona, rules and the app API it may call. `workspace/MEMORY.md` is its long-term
+  memory (git-ignored).
+- `scripts/`: `setup.mjs` (first `.env`), `morning-brief.mjs` (an optional brief written by Claude).
 - `systemd/`: user service and timer templates.
 - `docs/connectors/`: one guide per outside service (email, WhatsApp, calendar,
   push, health, and so on). Each guide says what to ask the owner, what to build,
@@ -44,7 +54,8 @@ and check each step before you start the next one.
    always need the owner's "send" in chat.
 4. Add one line for it in `workspace/CLAUDE.md` under "Connectors", so the chat agent
    knows the command.
-5. If it has data worth seeing, add a topic file in `lib/topics/`.
+5. If it has data worth seeing, add a For You topic (`docs/TOPICS.md`). If it is a
+   messaging account, plug it into the Chat inbox (`docs/connectors/messaging-api.md`).
 6. Test with real data, and check the result in the app at phone width.
 7. Restart the server after `server.js` or `lib/` changes.
 
@@ -56,3 +67,4 @@ and check each step before you start the next one.
 - No invented sample values in the For You pages. Missing data shows as missing.
 - Messages to other people always wait for the owner's approval.
 - Keep `server.js` small. Put new features in `lib/` and connectors in `connectors/`.
+- Run `npm test` after server changes. Tests boot the app with a fake Agent SDK.

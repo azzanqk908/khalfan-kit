@@ -1,0 +1,892 @@
+:root,
+[data-kt=light] {
+  --tb-glass-a: rgba(255,255,255,.90);
+  --tb-glass-b: rgba(255,255,255,.62);
+  --tb-rest-a: rgba(255,255,255,.56);
+  --tb-rest-b: rgba(255,255,255,.36);
+  --tb-edge: rgba(255,255,255,.95);
+  --tb-stroke: rgba(11,46,39,.09);
+  --tb-shadow-live: 0 1px 2px rgba(8,42,36,.06),0 10px 28px rgba(8,42,36,.15);
+  --tb-shadow-rest: 0 1px 2px rgba(8,42,36,.05),0 3px 10px rgba(8,42,36,.06);
+  --tb-sheen: rgba(255,255,255,.8);
+  --tb-under: rgba(255,255,255,0);
+  --tb-orb-1: #12B894;
+  --tb-orb-2: #7CF0D2;
+  --tb-orb-3: #5B6BFF;
+  --tb-orb-4: #FFB45C;
+  --tb-orb-glow: rgba(18,184,148,.38);
+  --tb-aura-1: rgba(18,184,148,.26);
+  --tb-aura-2: rgba(91,107,255,.17);
+  --tb-aura-3: rgba(255,180,92,.16);
+  --tb-badge: #0B2E27;
+  --tb-onbadge: #FFFFFF;
+  --tb-cut: #FFFFFF;
+  --tb-count: rgba(11,46,39,.08);
+  --tb-glyph: #FFFFFF;
+  --tb-ink2: #48706A;
+  --tb-k-search: #2F7BF6;
+  --tb-k-chat: #1B9E4F;
+  --tb-k-mail: #E0454A;
+  --tb-k-calendar: #EC5F2A;
+  --tb-k-file: #5E7C8F;
+  --tb-k-web: #0B8EA8;
+  --tb-k-run: #4B5563;
+  --tb-k-helper: #8457E8;
+  --tb-k-think: #5558D9;
+  --tb-k-skill: #CF3F98;
+  --tb-k-edit: #C96C06;
+  --tb-k-drive: #178F64;
+  --tb-k-doc: #3B6FD9;
+  --tb-k-image: #D6336C;
+  --tb-k-browser: #1C6ED6;
+  --tb-k-download: #0B8EA8;
+  --tb-k-money: #2B8A3E;
+  --tb-k-school: #D9480F;
+  --tb-k-server: #495057;
+  --tb-k-memory: #6741D9;
+  --tb-k-running: #E03131;
+  --tb-k-outlook: #0F6CBD;
+  --tb-bouncy: cubic-bezier(.34,1.56,.64,1);
+  --tb-snappy: cubic-bezier(.3,1.25,.5,1);
+  --tb-out: cubic-bezier(.2,.9,.25,1);
+  --t: 1
+}
+@supports (animation-timing-function:linear(0,1)) {
+  :root {
+    --tb-bouncy: linear(0,0.09,0.298,0.547,0.779,0.963,1.085,1.148,1.163,1.145,1.11,1.069,1.032,1.003,0.985,0.975,0.974,0.977,0.983,0.989,0.995,1,1.003,1.004,1.004,1.004,1.003,1.002,1.001,1,1);
+    --tb-snappy: linear(0,0.076,0.25,0.458,0.656,0.82,0.942,1.022,1.066,1.083,1.081,1.068,1.051,1.034,1.019,1.008,1,0.995,0.993,0.993,0.994,0.995,0.997,0.998,0.999,1,1)
+  }
+}
+[data-kt=dark] {
+  --tb-glass-a: rgba(255,255,255,.17);
+  --tb-glass-b: rgba(255,255,255,.08);
+  --tb-rest-a: rgba(255,255,255,.09);
+  --tb-rest-b: rgba(255,255,255,.045);
+  --tb-edge: rgba(255,255,255,.28);
+  --tb-stroke: rgba(255,255,255,.07);
+  --tb-shadow-live: 0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.5);
+  --tb-shadow-rest: 0 1px 2px rgba(0,0,0,.25),0 3px 10px rgba(0,0,0,.25);
+  --tb-sheen: rgba(255,255,255,.2);
+  --tb-under: #122520;
+  --tb-orb-1: #1FD3AB;
+  --tb-orb-2: #8FF7DC;
+  --tb-orb-3: #7C89FF;
+  --tb-orb-4: #FFC27A;
+  --tb-orb-glow: rgba(31,211,171,.4);
+  --tb-aura-1: rgba(31,211,171,.20);
+  --tb-aura-2: rgba(124,137,255,.18);
+  --tb-aura-3: rgba(255,194,122,.10);
+  --tb-badge: #E6F4EF;
+  --tb-onbadge: #0B2E27;
+  --tb-cut: #1D2F2A;
+  --tb-count: rgba(255,255,255,.12);
+  --tb-glyph: #FFFFFF;
+  --tb-ink2: #9DBBB4;
+  --tb-k-search: #3D86FF;
+  --tb-k-chat: #21A857;
+  --tb-k-mail: #E5505A;
+  --tb-k-calendar: #F06A35;
+  --tb-k-file: #6B8A9E;
+  --tb-k-web: #1299B4;
+  --tb-k-run: #5B6676;
+  --tb-k-helper: #9068F0;
+  --tb-k-think: #6669E6;
+  --tb-k-skill: #DA4CA5;
+  --tb-k-edit: #D2780F;
+  --tb-k-drive: #1D9C6F;
+  --tb-k-doc: #4A7CE6;
+  --tb-k-image: #E0558A;
+  --tb-k-browser: #3B82E6;
+  --tb-k-download: #1299B4;
+  --tb-k-money: #37A34C;
+  --tb-k-school: #E8590C;
+  --tb-k-server: #5C6670;
+  --tb-k-memory: #7C5CE8;
+  --tb-k-running: #F04A4A;
+  --tb-k-outlook: #2B88D8
+}
+.tb-edge {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  filter: blur(14px);
+  opacity: 0
+}
+.tb-edge i {
+  position: absolute;
+  inset: -6px;
+  padding: 18px;
+  background: conic-gradient(from 210deg,var(--tb-orb-1),var(--tb-orb-3),var(--tb-orb-4),var(--tb-orb-2),var(--tb-orb-3),var(--tb-orb-1));
+  -webkit-mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)
+}
+.tb-edge.on {
+  animation: tbEdgeBreathe 3.2s ease-in-out infinite
+}
+.tb-edge.flash {
+  animation: tbEdgeFlash 1.1s ease-out both
+}
+body:not([data-screen=chat]) .tb-edge {
+  display: none
+}
+.runStatus:has(.tb-stage) {
+  margin: 2px 0 10px
+}
+.tb-stage {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%
+}
+.tb-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -80px;
+  right: 0;
+  bottom: -40px;
+  height: 340px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+  background: radial-gradient(100px 95px at 120px 62%,var(--tb-aura-1),transparent),radial-gradient(150px 130px at 55% 48%,var(--tb-aura-2),transparent),radial-gradient(110px 88px at 190px 32%,var(--tb-aura-3),transparent)
+}
+.tb-stage.working::before {
+  opacity: 1;
+  animation: tbAura 7s ease-in-out infinite alternate
+}
+.tb-stage:has(.tb-field)::before {
+  display: none
+}
+.tb-stage:has(.tb-field) {
+  gap: 0
+}
+.tb-shelf + .tb-field {
+  margin-top: 8px
+}
+.tb-field {
+  position: relative;
+  align-self: stretch;
+  overflow: clip;
+  overflow-clip-margin: 16px;
+  flex: none
+}
+.tb-field .ts {
+  inset: 0
+}
+.tb-field .ts-stage {
+  bottom: auto
+}
+.tb-field .ts-aura {
+  width: min(440px,100%);
+  margin-left: max(-220px,-50%)
+}
+.tb-field .tcl-glass {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden
+}
+.tb-field .tb-time {
+  position: absolute;
+  left: 2px;
+  top: 0
+}
+.tb-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding-left: 2px
+}
+.typing.tb-wait {
+  padding: 0;
+  border: 0;
+  background: 0 0
+}
+.tb-orbw {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  animation: tbBreathe 2.6s ease-in-out infinite
+}
+.tb-orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--tb-orb-1);
+  box-shadow: 0 4px 16px var(--tb-orb-glow),0 0 0 .5px var(--tb-stroke)
+}
+.tb-orb-a {
+  position: absolute;
+  inset: -35%;
+  background: conic-gradient(var(--tb-orb-1),var(--tb-orb-2),var(--tb-orb-3),var(--tb-orb-4),var(--tb-orb-1));
+  filter: blur(5px);
+  animation: tbSpin 4.5s linear infinite
+}
+.tb-orb-b {
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(circle at 28% 30%,var(--tb-orb-2),transparent 52%),radial-gradient(circle at 74% 72%,var(--tb-orb-3),transparent 50%);
+  opacity: .8;
+  animation: tbSpin 3.1s linear infinite reverse
+}
+.tb-orb-hl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 22%,rgba(255,255,255,.9),rgba(255,255,255,0) 40%);
+  box-shadow: inset 0 -7px 10px rgba(0,0,0,.16),inset 0 0 0 1px rgba(255,255,255,.35)
+}
+.tb-rip {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--tb-orb-1);
+  pointer-events: none;
+  animation: tbRip .8s ease-out forwards
+}
+.tb-orbw.out {
+  animation: tbOrbOut 420ms var(--tb-out) forwards
+}
+.tb-time {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tb-ink2);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em
+}
+.tb {
+  position: relative;
+  max-width: 100%;
+  border-radius: 22px;
+  transform-origin: 20px calc(100% + 34px);
+  animation: tbSpring 640ms var(--tb-bouncy) both,tbFade 240ms ease-out backwards
+}
+.tb-glass {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 14px 7px 7px;
+  border-radius: inherit;
+  overflow: hidden;
+  background: linear-gradient(180deg,var(--tb-rest-a),var(--tb-rest-b));
+  box-shadow: inset 0 1px 0 var(--tb-edge),inset 0 0 0 .5px var(--tb-stroke),var(--tb-shadow-rest)
+}
+.tb.now .tb-glass {
+  background: linear-gradient(180deg,var(--tb-glass-a),var(--tb-glass-b)),var(--tb-under);
+  box-shadow: inset 0 1px 0 var(--tb-edge),inset 0 0 0 .5px var(--tb-stroke),var(--tb-shadow-live)
+}
+.tb-halo,
+.tb-ring {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 450ms ease
+}
+.tb-ring {
+  inset: -2px;
+  border-radius: 24px;
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)
+}
+.tb-halo {
+  inset: -3px;
+  border-radius: 25px;
+  filter: blur(11px)
+}
+.tb-halo i,
+.tb-ring i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  margin: -75% 0 0 -75%;
+  background: conic-gradient(var(--tb-orb-1),var(--tb-orb-2) 18%,var(--tb-orb-3) 40%,var(--tb-orb-4) 62%,var(--tb-orb-1) 82%,var(--tb-orb-1))
+}
+.tb.now .tb-ring {
+  opacity: 1
+}
+.tb.now .tb-ring i {
+  animation: tbSpin 2.6s linear infinite
+}
+.tb.now .tb-halo {
+  opacity: .5;
+  animation: tbHalo 2.4s ease-in-out infinite
+}
+.tb-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg,transparent 32%,var(--tb-sheen) 50%,transparent 68%);
+  transform: translateX(-120%);
+  animation: tbSheen .9s var(--tb-out) 220ms both
+}
+.tb-ic {
+  flex: none;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 9.5px;
+  display: grid;
+  place-items: center;
+  color: var(--tb-glyph);
+  background: linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 62%),var(--k);
+  box-shadow: inset 0 0 0 .5px rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.16);
+  animation: tbIcIn 620ms var(--tb-bouncy) 80ms backwards
+}
+.tb-ic > svg {
+  width: 17px;
+  height: 17px
+}
+.tb-tick {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--tb-badge);
+  color: var(--tb-onbadge);
+  box-shadow: 0 0 0 2px var(--tb-cut);
+  display: grid;
+  place-items: center;
+  transform: scale(0)
+}
+.tb-tick svg {
+  width: 10px;
+  height: 10px
+}
+.tb-tick path {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14
+}
+.tb.done .tb-tick {
+  animation: tbTickIn 520ms var(--tb-bouncy) both
+}
+.tb.done .tb-tick path {
+  animation: tbTickDraw 260ms ease-out 160ms both
+}
+.tb-tx {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: tbTxIn 320ms var(--tb-out) 130ms backwards
+}
+.tb-w {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -.012em;
+  white-space: nowrap
+}
+.tb.done .tb-w {
+  font-weight: 600
+}
+.tb-dwrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms var(--tb-out)
+}
+.tb-dwrap.open {
+  grid-template-rows: 1fr
+}
+.tb-d {
+  min-height: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--tb-ink2);
+  overflow-wrap: anywhere
+}
+.tb-d.in {
+  animation: tbDIn 340ms var(--tb-out) both
+}
+.tb-n {
+  flex: none;
+  margin-left: auto;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--tb-count);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 22px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden
+}
+.tb-n span {
+  display: block;
+  animation: tbRoll 420ms var(--tb-snappy) both
+}
+.tb-dots {
+  display: inline-flex;
+  gap: 3px
+}
+.tb-dots i {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .3;
+  animation: tbDot 1.2s ease-in-out infinite
+}
+.tb-dots i:nth-child(2) {
+  animation-delay: .16s
+}
+.tb-dots i:nth-child(3) {
+  animation-delay: .32s
+}
+.tb.done .tb-dots {
+  display: none
+}
+.tb-shelf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 13px 0 5px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--tb-ink2);
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg,var(--tb-rest-a),var(--tb-rest-b));
+  box-shadow: inset 0 1px 0 var(--tb-edge),inset 0 0 0 .5px var(--tb-stroke),var(--tb-shadow-rest);
+  animation: tbFade 260ms ease-out backwards
+}
+.tb-stack {
+  display: flex
+}
+.tb-mini {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  color: var(--tb-glyph);
+  margin-left: -4px;
+  background: linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 62%),var(--k);
+  box-shadow: 0 0 0 1.5px var(--tb-cut);
+  animation: tbMiniIn 520ms var(--tb-bouncy) 240ms backwards
+}
+.tb-mini:first-child {
+  margin-left: 0
+}
+.tb-mini svg {
+  width: 13px;
+  height: 13px
+}
+.activityLine .tb-stack {
+  flex: none
+}
+.activityLine .tb-mini {
+  animation: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px
+}
+.activityLine .tb-mini svg {
+  width: 12px;
+  height: 12px
+}
+.responseBody.tb-hold {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  margin: 0
+}
+.responseBody.tb-rise {
+  transform-origin: 20px 0;
+  animation: tbAnsSpring 620ms var(--tb-snappy) both,tbFade 320ms ease-out backwards
+}
+.tbk-search {
+  --k: var(--tb-k-search)
+}
+.tbk-chat {
+  --k: var(--tb-k-chat)
+}
+.tbk-mail {
+  --k: var(--tb-k-mail)
+}
+.tbk-calendar {
+  --k: var(--tb-k-calendar)
+}
+.tbk-file {
+  --k: var(--tb-k-file)
+}
+.tbk-web {
+  --k: var(--tb-k-web)
+}
+.tbk-run {
+  --k: var(--tb-k-run)
+}
+.tbk-image {
+  --k: var(--tb-k-image)
+}
+.tbk-browser {
+  --k: var(--tb-k-browser)
+}
+.tbk-download {
+  --k: var(--tb-k-download)
+}
+.tbk-money {
+  --k: var(--tb-k-money)
+}
+.tbk-school {
+  --k: var(--tb-k-school)
+}
+.tbk-server {
+  --k: var(--tb-k-server)
+}
+.tbk-memory {
+  --k: var(--tb-k-memory)
+}
+.tbk-running {
+  --k: var(--tb-k-running)
+}
+.tbk-outlook {
+  --k: var(--tb-k-outlook)
+}
+.tbk-teams {
+  --k: #6264A7
+}
+.tbk-sharepoint {
+  --k: #038387
+}
+.tbk-helper {
+  --k: var(--tb-k-helper)
+}
+.tbk-think {
+  --k: var(--tb-k-think)
+}
+.tbk-skill {
+  --k: var(--tb-k-skill)
+}
+.tbk-edit {
+  --k: var(--tb-k-edit)
+}
+.tbk-drive {
+  --k: var(--tb-k-drive)
+}
+.tbk-doc {
+  --k: var(--tb-k-doc)
+}
+@keyframes tbSpring {
+  from {
+    transform: translateY(22px) scale(.32)
+  }
+  to {
+    transform: none
+  }
+}
+@keyframes tbFade {
+  from {
+    opacity: 0;
+    filter: blur(8px)
+  }
+  to {
+    opacity: 1;
+    filter: blur(0)
+  }
+}
+@keyframes tbAnsSpring {
+  from {
+    transform: translateY(-14px) scale(.86)
+  }
+  to {
+    transform: none
+  }
+}
+@keyframes tbIcIn {
+  from {
+    transform: scale(.3) rotate(-24deg)
+  }
+  to {
+    transform: none
+  }
+}
+@keyframes tbTxIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px)
+  }
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+@keyframes tbDIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+    filter: blur(4px)
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0)
+  }
+}
+@keyframes tbWordIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(5px)
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0)
+  }
+}
+@keyframes tbRoll {
+  from {
+    transform: translateY(90%)
+  }
+  to {
+    transform: none
+  }
+}
+@keyframes tbTickIn {
+  from {
+    transform: scale(0)
+  }
+  to {
+    transform: scale(1)
+  }
+}
+@keyframes tbTickDraw {
+  to {
+    stroke-dashoffset: 0
+  }
+}
+@keyframes tbMiniIn {
+  from {
+    transform: scale(0)
+  }
+  to {
+    transform: none
+  }
+}
+@keyframes tbSheen {
+  from {
+    transform: translateX(-120%)
+  }
+  to {
+    transform: translateX(120%)
+  }
+}
+@keyframes tbDot {
+  0%,
+  100%,
+  60% {
+    opacity: .3;
+    transform: scale(.85)
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.1)
+  }
+}
+@keyframes tbSpin {
+  to {
+    transform: rotate(360deg)
+  }
+}
+@keyframes tbBreathe {
+  0%,
+  100% {
+    transform: scale(1)
+  }
+  50% {
+    transform: scale(1.09)
+  }
+}
+@keyframes tbOrbOut {
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+    filter: blur(6px)
+  }
+}
+@keyframes tbRip {
+  from {
+    transform: scale(.8);
+    opacity: .75
+  }
+  to {
+    transform: scale(2.7);
+    opacity: 0
+  }
+}
+@keyframes tbHalo {
+  0%,
+  100% {
+    opacity: .34
+  }
+  50% {
+    opacity: .62
+  }
+}
+@keyframes tbAura {
+  from {
+    transform: translate(0,0) scale(1)
+  }
+  to {
+    transform: translate(12px,-10px) scale(1.05)
+  }
+}
+@keyframes tbEdgeBreathe {
+  0%,
+  100% {
+    opacity: .16
+  }
+  50% {
+    opacity: .4
+  }
+}
+@keyframes tbEdgeFlash {
+  0% {
+    opacity: .2
+  }
+  25% {
+    opacity: 1
+  }
+  100% {
+    opacity: 0
+  }
+}
+@keyframes tbFadeOnly {
+  from {
+    opacity: 0
+  }
+  to {
+    opacity: 1
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .responseBody.tb-rise,
+  .tb,
+  .tb-shelf {
+    animation: tbFadeOnly 160ms ease-out both!important
+  }
+  .tb-d.in,
+  .tb-dots i,
+  .tb-edge,
+  .tb-halo,
+  .tb-ic,
+  .tb-mini,
+  .tb-n span,
+  .tb-orb-a,
+  .tb-orb-b,
+  .tb-orbw,
+  .tb-ring i,
+  .tb-stage::before,
+  .tb-tx,
+  .tb-wd {
+    animation: none!important
+  }
+  .tb.done .tb-tick {
+    animation: none!important;
+    transform: scale(1)
+  }
+  .tb.done .tb-tick path {
+    animation: none!important;
+    stroke-dashoffset: 0
+  }
+  .tb-dwrap,
+  .tb-halo,
+  .tb-ring {
+    transition: none!important
+  }
+  .tb-dots i {
+    opacity: .6
+  }
+  .tb-edge,
+  .tb-rip,
+  .tb-sheen {
+    display: none!important
+  }
+}
+.tb-stopsq {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.35))
+}
+.tb-stopsq svg {
+  width: 100%;
+  height: 100%
+}
+.tb-stage.stopped .ts-aura,
+.tb-stage.stopped .ts-orb::before {
+  animation: none;
+  opacity: 0;
+  transition: opacity .4s ease
+}
+.tb-field.halted .tb-halo,
+.tb-field.halted .tb-ring {
+  opacity: 0!important;
+  animation: none!important;
+  transition: opacity .15s
+}
+.tb-field.halted .tb-dots {
+  display: none
+}
+.tb-mini-stop {
+  --k: var(--tb-badge);
+  color: var(--tb-onbadge);
+  background: var(--tb-badge);
+  margin-right: 3px
+}
+.tb-mini-stop svg {
+  width: 18px;
+  height: 18px
+}
+.tb-mini-stop + .tb-mini {
+  margin-left: 0
+}
+.tb-shelf.stopped {
+  color: var(--tb-ink2)
+}
+.msg.isStopped .responseBody {
+  color: var(--tb-ink2);
+  font-size: 13.5px
+}
+.stopShelf {
+  margin: 2px 0 8px
+}
+@media (prefers-reduced-motion:reduce) {
+  .tb-stopsq {
+    animation: none!important
+  }
+}

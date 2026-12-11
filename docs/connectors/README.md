@@ -7,6 +7,7 @@ build, and how to test.
 | Guide | Service | Difficulty |
 | --- | --- | --- |
 | [_pattern.md](_pattern.md) | How every connector is built (read this first) | |
+| [messaging-api.md](messaging-api.md) | The routes behind the app's Chat inbox (WhatsApp, email, Teams) | reference |
 | [calendar.md](calendar.md) | Google, Outlook or iCloud calendar | easy |
 | [push.md](push.md) | Web Push notifications | easy |
 | [email.md](email.md) | Gmail or any IMAP/SMTP mailbox | easy |

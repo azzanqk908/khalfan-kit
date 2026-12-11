@@ -38,10 +38,12 @@ Resolve names to chat ids inside the CLI so the agent can use names.
 ## Voice notes
 Download the audio with `/media/<id>` and pass it to the transcriber in voice.md.
 
-## Optional: a live inbox in the app
-A larger version can show WhatsApp chats inside the app with live updates (the
-bridge pushes new messages to the server, which relays them to the app over SSE).
-This is a large piece of work; build it only after the CLI works well.
+## WhatsApp in the app's Chat tab
+The app already has a full WhatsApp-style inbox (bubbles, replies, reactions, photos,
+voice notes, link cards, scheduled sends). It reads `/api/comms/*`. Once the CLI works,
+write `connectors/messaging/index.js` that maps those routes to the bridge:
+[messaging-api.md](messaging-api.md) has the exact routes and shapes. For live updates,
+have the bridge tell the router about new messages and send `event: wa` on `/api/comms/events`.
 
 ## Test
 1. `wa chats` lists the owner's real recent chats.

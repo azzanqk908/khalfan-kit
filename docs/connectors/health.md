@@ -12,7 +12,7 @@ signs in like the website.
    `hrv --days 14`, `stats --date YYYY-MM-DD`.
 3. A timer (every hour) writes `data/health.json` with daily rows: steps, sleep
    hours, resting heart rate, HRV, training load.
-4. A `lib/topics/health.js` page: line charts for the last 30 days, a stats row for today.
+4. A Health topic (docs/TOPICS.md): line charts for the last 30 days, a stats row for today.
 
 ## Strava
 Official API with OAuth. Make an app at https://www.strava.com/settings/api, do the

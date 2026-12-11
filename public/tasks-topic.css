@@ -1,0 +1,123 @@
+.tk-overview {
+  --tk-new: var(--vz-1);
+  --tk-closed: var(--vz-3);
+  --tk-whatsapp: #1E8E4F;
+  --tk-work: #1F5FBF;
+  --tk-gmail: #C5362B;
+  --tk-teams: #5B5FC7;
+  --tk-age-1: #51B8A4;
+  --tk-age-2: #0D9C81;
+  --tk-age-3: #0A7A65;
+  --tk-age-4: #075A4B
+}
+[data-kt=dark] .tk-overview {
+  --tk-age-1: #1C6857;
+  --tk-age-2: #25977C;
+  --tk-age-3: #2DBD9A;
+  --tk-age-4: #33D6B0
+}
+.tk-lists {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+  margin: 14px 0 0
+}
+.tk-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 10px 9px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surf2);
+  color: var(--tx);
+  font: inherit;
+  text-align: start;
+  transition: transform var(--press) var(--ease-out)
+}
+.tk-list.main {
+  background: var(--tealsoft)
+}
+.tk-list:active {
+  transform: scale(.97)
+}
+.tk-list-value {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.15
+}
+.tk-list-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tx2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%
+}
+.tk-flow {
+  margin-top: 8px
+}
+.tk-flow-plot .vz-grid i.tk-zero {
+  border-top-color: var(--tx2)
+}
+.tk-bar {
+  position: absolute;
+  left: 50%;
+  width: min(12px,62%);
+  transform: translateX(-50%);
+  min-height: 2px
+}
+.tk-new {
+  background: var(--tk-new);
+  border-radius: 4px 4px 0 0;
+  margin-bottom: 1px
+}
+.tk-closed {
+  background: var(--tk-closed);
+  border-radius: 0 0 4px 4px;
+  margin-top: 1px
+}
+.vz-slot.on .tk-bar {
+  filter: saturate(1.15) brightness(.92)
+}
+[data-kt=dark] .vz-slot.on .tk-bar {
+  filter: brightness(1.15)
+}
+.tk-overview [data-age] .vz-seg-label {
+  color: #0b0b0b
+}
+.tk-overview [data-age="3"] .vz-seg-label,
+.tk-overview [data-age="4"] .vz-seg-label {
+  color: #fff
+}
+[data-kt=dark] .tk-overview [data-age] .vz-seg-label {
+  color: #0b0b0b
+}
+[data-kt=dark] .tk-overview [data-age="1"] .vz-seg-label {
+  color: #fff
+}
+@media (max-width:380px) {
+  .tk-lists {
+    gap: 6px
+  }
+  .tk-list {
+    padding: 9px 7px 8px
+  }
+  .tk-list-label {
+    font-size: 11.5px;
+    letter-spacing: -.01em
+  }
+  .tk-list-value {
+    font-size: 19px
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tk-list {
+    transition: none
+  }
+}

@@ -1,0 +1,40 @@
+.sv-rings {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin: 16px 0 4px
+}
+.sv-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center
+}
+.sv-gauge .vz-ring-text strong {
+  font-size: 18px
+}
+.sv-gauge-label {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 650
+}
+.sv-gauge-note {
+  margin: 1px 0 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--tx2);
+  overflow-wrap: anywhere
+}
+.sv-gauge-note.high {
+  font-weight: 700;
+  color: var(--tx)
+}
+.sv-hero .vz-meters {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line)
+}
+.sv-hero .vz-stats {
+  margin-top: 14px
+}

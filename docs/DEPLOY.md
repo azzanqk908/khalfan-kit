@@ -43,7 +43,9 @@ mkdir -p ~/.config/systemd/user
 cp systemd/*.service systemd/*.timer ~/.config/systemd/user/
 # Edit WorkingDirectory in the files if the repo is not at ~/khalfan-kit
 systemctl --user daemon-reload
-systemctl --user enable --now assistant.service assistant-brief.timer
+systemctl --user enable --now assistant.service
+# Optional: the Claude-written brief instead of the built-in one (set DAILY_BRIEF=off in .env)
+# systemctl --user enable --now assistant-brief.timer
 loginctl enable-linger "$USER"   # keep user services running after logout
 journalctl --user -u assistant -f
 ```

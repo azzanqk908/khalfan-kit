@@ -14,7 +14,7 @@ Bank card alerts by SMS make a good spending page.
 - `POST /api/sms { from, body, at }` saves to `data/sms.json`.
 - A parser per bank: amount, currency, merchant, card, balance. Keep the raw text too.
   Write tests with made-up messages in the bank's format, never real ones.
-- `lib/topics/spending.js`: spend per day (bars), top merchants (list), this month vs
+- A Spending topic (docs/TOPICS.md): spend per day (bars), top merchants (list), this month vs
   last month (stats).
 
 ## Privacy

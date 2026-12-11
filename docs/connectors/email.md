@@ -39,7 +39,10 @@ library (`imaplib`, `smtplib`, `email`):
 - A timer every 15 minutes that finds new important mail and adds tasks or a push.
   Let Claude judge importance with a short prompt, and keep a list of senders that
   always matter.
-- An "Inbox" topic page with unread counts per day (bars) and the top threads (list).
+- Mail in the app's Chat tab: map `mail.py` to the `/api/comms/*` routes (account `gmail`
+  or `work`) as described in [messaging-api.md](messaging-api.md).
+- Tasks from mail: add the ones that need the owner with `POST /api/action-items`
+  (they show under "Needs you").
 
 ## Test
 1. `mail.py search --query "" --limit 3` shows the newest three.
